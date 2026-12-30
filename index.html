@@ -197,11 +197,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .box h3 { font: 700 1rem/1.3 var(--font-display); }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; font-size: 0.9rem; }
-input[type="text"], input[type="password"], textarea {
+input[type="text"], input[type="password"], input[type="date"], input[type="time"], textarea {
   width: 100%; font: inherit; color: var(--fg); background: var(--bg);
   border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
 }
 textarea { min-height: 130px; resize: vertical; }
+input[type="date"], input[type="time"] { min-height: 46px; }
 .btn {
   font: 600 0.95rem var(--font-body); min-height: 44px; padding: 0 18px; border-radius: 10px;
   border: 1px solid transparent; cursor: pointer; background: var(--accent); color: var(--accent-fg);
@@ -224,6 +225,12 @@ textarea { min-height: 130px; resize: vertical; }
   .admin-list li { grid-template-columns: minmax(0, 1fr); }
   .confirm { justify-content: flex-start; }
 }
+.timer-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.timer-list li { display: grid; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.timer-list .t { font-weight: 600; }
+.when-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; }
+.when-row .field { min-width: 0; }
+.timer-list .d { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
 
 .gallery { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery.g1 { grid-template-columns: minmax(0, 1fr); }
@@ -398,6 +405,13 @@ input[type="file"]::file-selector-button {
         <p class="msg" id="postMsg" role="status" aria-live="polite"></p>
       </form>
 
+      <div class="box" id="timersBox" style="margin-top:22px">
+        <h3>Дати відліків</h3>
+        <p class="msg">Змініть дату чи час найближчого миття, якщо Рома помиється раніше чи пізніше. Після цієї дати відлік сам перейде на наступний рік.</p>
+        <ul class="timer-list" id="timerList"></ul>
+        <p class="msg" id="timerMsg" role="status" aria-live="polite"></p>
+      </div>
+
       <form id="ghForm" class="box" style="margin-top:22px" autocomplete="off" hidden>
         <h3>Підключення до GitHub</h3>
         <p class="msg">Новини зберігаються у файлі news.json у вашому репозиторії. Токен лишається лише в цьому браузері.</p>
@@ -430,7 +444,7 @@ input[type="file"]::file-selector-button {
   </section>
 </main>
 
-<script id="state-json" type="application/json" data-keep>{"news": [{"id": "nseed", "title": "Вісник Барбарисівки відкрито", "text": "Адміністрація запустила лічильники до банних днів Президента: переддень Нового року (31 грудня), Пасха і день народження 12 травня.\n\nНовини з'являтимуться тут.", "ts": "2026-12-25T12:12:58.000Z"}]}</script>
+<script id="state-json" type="application/json" data-keep>{"news": [{"id": "nseed", "title": "Вісник Барбарисівки відкрито", "text": "Адміністрація запустила лічильники до банних днів Президента: переддень Нового року (31 грудня), Пасха і день народження 12 травня.\n\nНовини з'являтимуться тут.", "ts": "2026-12-30T19:27:57.000Z"}]}</script>
 <script id="app-js" data-keep>
 (function () {
   'use strict';
@@ -438,7 +452,7 @@ input[type="file"]::file-selector-button {
   // Static markup as authored, captured before anything renders into it.
   var MAIN_HTML = document.getElementById('app').outerHTML;
 
-  var ADMIN = { salt: 'ec5162fb323768ad83982888cd8b693d', iter: 100000, hash: '1e4c80b4c5a81fea3507a3c913913c1de827e649e595d6fe180f1901be8206a0' };
+  var ADMIN = { salt: 'c7e7d816ba89f3366770628db704cbf5', iter: 100000, hash: 'ffbf72e7574be848581c2867a26f767fe5936607fc457c1cc2a35b8503e31bc3' };
   var MODE = 'github';
   var RESET_FALLBACK = ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
   var DAY = 86400000;
@@ -455,10 +469,42 @@ input[type="file"]::file-selector-button {
   }
 
   /* ---------- State ---------- */
-  var STATE = { news: [] };
+  var TIMER_IDS = ['ny', 'easter', 'bday'];
+  function parseIso(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 2000 || y > 2100) return null;
+    var dt = new Date(y, mo - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d ? dt : null;
+  }
+  function parseHm(s) {
+    var m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(s || ''));
+    return m ? [+m[1], +m[2]] : null;
+  }
+  function isoOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  // Manual date changes, e.g. { ny: { for: 2026, date: '2027-01-02' } }:
+  // "for" is the year of the usual date that was moved, so the change ends by itself once that date has passed.
+  // An optional "time" (HH:MM) replaces the usual time of day.
+  function cleanTimers(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    TIMER_IDS.forEach(function (id) {
+      var o = raw[id];
+      if (!o || typeof o !== 'object') return;
+      if (typeof o.for === 'number' && o.for % 1 === 0 && o.for >= 2000 && o.for <= 2100 && parseIso(o.date)) {
+        var rec = { for: o.for, date: o.date };
+        if (parseHm(o.time)) rec.time = o.time;
+        out[id] = rec;
+      }
+    });
+    return out;
+  }
+  var STATE = { news: [], timers: {} };
   try {
     var parsed = JSON.parse($('state-json').textContent);
-    if (parsed && Array.isArray(parsed.news)) STATE = parsed;
+    if (parsed && Array.isArray(parsed.news)) STATE = { news: parsed.news, timers: cleanTimers(parsed.timers) };
   } catch (e) { /* keep empty state */ }
   var newsLoaded = MODE !== 'github';
 
@@ -485,11 +531,11 @@ input[type="file"]::file-selector-button {
     return new Date(y, m - 1, day + 13);
   }
   var EVENTS = [
-    { id: 'ny', name: 'Переддень Нового року', on: 'перед Новим роком', note: 'Останнє миття року, щоб зустріти Новий рік чистим.',
+    { id: 'ny', name: 'Переддень Нового року', on: 'перед Новим роком', note: 'Останнє миття року, щоб зустріти Новий рік чистим.', time: '23:59',
       start: function (y) { return new Date(y, 11, 31); } },
-    { id: 'easter', name: 'Пасха', on: 'на Пасху', note: 'Свято світле, тож і Президент має бути світлий.',
+    { id: 'easter', name: 'Пасха', on: 'на Пасху', note: 'Свято світле, тож і Президент має бути світлий.', time: '00:00',
       start: orthodoxEaster },
-    { id: 'bday', name: 'День народження', on: 'на день народження', note: 'Іменинне миття з барбарисовим гелем для душу.',
+    { id: 'bday', name: 'День народження', on: 'на день народження', note: 'Іменинне миття з барбарисовим гелем для душу.', time: '00:00',
       start: function (y) { return new Date(y, 4, 12); } }
   ];
 
@@ -513,22 +559,40 @@ input[type="file"]::file-selector-button {
       s: Math.floor((ms % 60000) / 1000)
     };
   }
+  // The washing of an event in year k: its day, the exact moment, and the time as "HH:MM".
+  // The usual date and time can be moved by the admin.
+  function occ(ev, k) {
+    var o = STATE.timers && STATE.timers[ev.id];
+    var day = ev.start(k), hm = ev.time;
+    if (o && o.for === k) {
+      var d = parseIso(o.date);
+      if (d) day = d;
+      if (parseHm(o.time)) hm = o.time;
+    }
+    var tm = parseHm(hm);
+    return { day: day, when: new Date(day.getFullYear(), day.getMonth(), day.getDate(), tm[0], tm[1]), hm: hm, k: k };
+  }
   function compute(now) {
     var y = now.getFullYear();
     var rows = [], from = null, fromEv = null, to = null;
     EVENTS.forEach(function (ev) {
       var cur = null, next = null;
       for (var k = y - 1; k <= y + 1; k++) {
-        var s = ev.start(k);
-        var e = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1);
-        if (s <= now && now < e) cur = { s: s, e: e };
-        if (s > now && (!next || s < next)) next = s;
-        if (s <= now && (!from || s > from)) { from = s; fromEv = ev; }
+        var o = occ(ev, k);
+        var e = new Date(o.day.getFullYear(), o.day.getMonth(), o.day.getDate() + 1);
+        if (o.day <= now && now < e) { cur = o; cur.e = e; }
+        else if (o.day > now && (!next || o.day < next.day)) next = o;
+        if (o.when <= now && (!from || o.when > from)) { from = o.when; fromEv = ev; }
+        if (o.when > now && (!to || o.when < to)) to = o.when;
       }
-      if (next && (!to || next < to)) to = next;
-      rows.push({ ev: ev, today: !!cur, date: cur ? cur.s : next, target: cur ? cur.e : next });
+      var o2 = cur || next;
+      if (!o2) return;
+      // On the washing day the countdown runs to the moment of washing, and after it to the end of the day.
+      var before = !!cur && now < cur.when;
+      rows.push({ ev: ev, today: !!cur, before: before, date: o2.day, hm: o2.hm, timed: o2.hm !== '00:00', k: o2.k,
+        target: cur ? (before ? cur.when : cur.e) : next.when });
     });
-    rows.sort(function (a, b) { return a.date - b.date; });
+    rows.sort(function (a, b) { return (a.date - b.date) || (a.target - b.target); });
     return { rows: rows, from: from, fromEv: fromEv, to: to };
   }
   function verdictFor(p) {
@@ -551,6 +615,11 @@ input[type="file"]::file-selector-button {
   var listKey = '';
 
   function renderTimer() {
+    if (MODE === 'github' && !newsLoaded) {
+      // Manual date changes live in news.json: show dashes until they are known, never a wrong countdown.
+      setText(el.d, '–'); setText(el.h, '––'); setText(el.m, '––'); setText(el.s, '––');
+      return;
+    }
     var now = new Date();
     var c = compute(now);
     var rows = c.rows, top = rows[0];
@@ -561,10 +630,14 @@ input[type="file"]::file-selector-button {
     if (sp.hidden === isToday) sp.hidden = !isToday;
     if (isToday && wasToday !== true) fireFx(false);
     wasToday = isToday;
+    // The countdown reaching zero on the washing day: the emojis fly again.
+    var waiting = isToday && top.before;
+    if (isToday && wasWaiting === true && !waiting) fireFx(false);
+    wasWaiting = waiting;
 
-    setText(el.title, top.today ? 'Рома миється! Банний день закінчиться через…' : 'Рома буде митися через…');
+    setText(el.title, top.today ? (top.before ? 'Сьогодні банний день! Рома миється через…' : 'Рома миється! Банний день закінчиться через…') : 'Рома буде митися через…');
     setText(el.event, top.ev.on);
-    setText(el.date, fmtDate(top.date));
+    setText(el.date, fmtDate(top.date) + (top.timed ? ', ' + top.hm : ''));
     setText(el.d, '' + p.d);
     setText(el.h, pad(p.h));
     setText(el.m, pad(p.m));
@@ -593,7 +666,7 @@ input[type="file"]::file-selector-button {
       var pp = parts(r.target - now);
       var big = li.querySelector('[data-k="big"]');
       var hms = li.querySelector('[data-k="hms"]');
-      setText(li.querySelector('[data-k="when"]'), fmtDate(r.date));
+      setText(li.querySelector('[data-k="when"]'), fmtDate(r.date) + (r.timed ? ', ' + r.hm : ''));
       if (r.today) {
         big.innerHTML = '<b class="today">Сьогодні!</b>';
         setText(hms, 'ще ' + pad(pp.h) + ':' + pad(pp.m) + ':' + pad(pp.s));
@@ -645,7 +718,8 @@ input[type="file"]::file-selector-button {
   TABS.forEach(function (n) {
     $('tab-' + n).addEventListener('click', function (ev) {
       ev.preventDefault();
-      if (location.hash !== '#' + n) location.hash = n; else showTab();
+      if (location.hash !== '#' + n) location.hash = n;
+      showTab();
     });
   });
   window.addEventListener('hashchange', showTab);
@@ -752,6 +826,11 @@ input[type="file"]::file-selector-button {
   }
 
   /* ---------- Saving the page (admin) ---------- */
+  function stateForDoc(state) {
+    var st = { news: state.news };
+    if (state.timers && Object.keys(state.timers).length) st.timers = state.timers;
+    return st;
+  }
   function buildDoc(state) {
     var resetEl = document.head ? document.head.querySelector('style:not(#site-style)') : null;
     var reset = resetEl && /color-scheme/.test(resetEl.textContent) ? resetEl.textContent : RESET_FALLBACK;
@@ -760,7 +839,7 @@ input[type="file"]::file-selector-button {
     for (var k = 0; k < keep.length; k++) {
       var n = keep[k];
       if (n.id === 'app') out.push(MAIN_HTML);
-      else if (n.id === 'state-json') out.push('<script id="state-json" type="application/json" data-keep>' + JSON.stringify(state).replace(/</g, '\\u003c') + '<\/script>');
+      else if (n.id === 'state-json') out.push('<script id="state-json" type="application/json" data-keep>' + JSON.stringify(stateForDoc(state)).replace(/</g, '\\u003c') + '<\/script>');
       else if (n.id === 'app-js') out.push('<script id="app-js" data-keep>' + n.textContent + '<\/script>');
       else out.push(n.outerHTML);
     }
@@ -829,25 +908,29 @@ input[type="file"]::file-selector-button {
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
-  // Reads the current news.json from GitHub first, so a stale copy on screen never overwrites newer news.
-  function saveGithub(mutate) {
+  // Reads the current news.json from GitHub first, so a stale copy on screen never overwrites newer data.
+  // mutate gets { news, timers } and returns the next { news, timers }.
+  function saveGithub(mutate, message) {
     var cfg = loadCfg();
     if (!cfg) { var ce = new Error('no config'); ce.code = 'no_config'; return Promise.reject(ce); }
     var url = 'https://api.github.com/repos/' + cfg.repo + '/contents/news.json';
     return ghFetch('GET', url, cfg.token).then(function (cur) {
-      var list = STATE.news;
+      var data = { news: STATE.news, timers: STATE.timers };
       var sha = null;
       if (cur.ok) {
         sha = cur.json && cur.json.sha ? cur.json.sha : null;
         try {
           var parsed = JSON.parse(fromBase64(cur.json.content || ''));
-          if (parsed && Array.isArray(parsed.news)) list = parsed.news;
-        } catch (pe) { /* keep the list on screen */ }
+          if (parsed && Array.isArray(parsed.news)) data = { news: parsed.news, timers: cleanTimers(parsed.timers) };
+        } catch (pe) { /* keep the data on screen */ }
       } else if (cur.status !== 404) {
         throw ghErr(cur.status);
       }
-      var next = { news: mutate(list) };
-      var body = { message: 'Новини Барбарисівки', content: toBase64(JSON.stringify(next, null, 2) + '\n') };
+      var res0 = mutate(data);
+      var next = { news: res0.news, timers: cleanTimers(res0.timers) };
+      var file = { news: next.news };
+      if (Object.keys(next.timers).length) file.timers = next.timers;
+      var body = { message: message || 'Новини Барбарисівки', content: toBase64(JSON.stringify(file, null, 2) + '\n') };
       if (sha) body.sha = sha;
       return ghFetch('PUT', url, cfg.token, body).then(function (res) {
         if (!res.ok) throw ghErr(res.status);
@@ -858,26 +941,34 @@ input[type="file"]::file-selector-button {
       var ne = new Error('network'); ne.code = 'network'; throw ne;
     });
   }
-  function persist(mutate) {
-    if (MODE === 'github') return saveGithub(mutate);
-    var next = { news: mutate(STATE.news) };
+  function persistData(mutate, message) {
+    if (MODE === 'github') return saveGithub(mutate, message);
+    var res0 = mutate({ news: STATE.news, timers: STATE.timers });
+    var next = { news: res0.news, timers: cleanTimers(res0.timers) };
     return getArtifact().then(function (art) {
       if (!art) { var e = new Error('no artifact capability'); e.code = 'unavailable'; throw e; }
       return art.publish(buildDoc(next));
     }).then(function () { return next; });
   }
+  function persist(mutate) {
+    return persistData(function (d) { return { news: mutate(d.news), timers: d.timers }; });
+  }
   function loadNewsFile() {
     if (MODE !== 'github') return;
-    function finish(list) {
-      if (list) STATE = { news: list };
+    function finish(list, timers) {
+      if (list) STATE = { news: list, timers: cleanTimers(timers) };
       newsLoaded = true;
       renderNews();
       renderAdmin();
+      renderTimer();
     }
     setTimeout(function () { if (!newsLoaded) finish(null); }, 6000);
     fetch('news.json?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (j) { finish(j && Array.isArray(j.news) ? j.news : null); }, function () { finish(null); });
+      .then(function (j) {
+        var good = j && Array.isArray(j.news);
+        finish(good ? j.news : null, good ? j.timers : null);
+      }, function () { finish(null); });
   }
 
   function save(mutate, msgNode, prepare) {
@@ -978,6 +1069,131 @@ input[type="file"]::file-selector-button {
       ul.appendChild(li);
     });
   }
+  function setTimerBusy(flag) {
+    Array.prototype.forEach.call($('timerList').querySelectorAll('button'), function (b) { b.disabled = flag; });
+  }
+  function saveTimers(mutate) {
+    var msg = $('timerMsg');
+    if (busy) { setMsg(msg, 'Зачекайте, іде збереження…', 'err'); return Promise.resolve(false); }
+    busy = true;
+    setTimerBusy(true);
+    setMsg(msg, 'Зберігаю…', '');
+    return persistData(function (d) { return { news: d.news, timers: mutate(d.timers) }; }, 'Дати відліків Барбарисівки').then(function (next) {
+      STATE = next;
+      busy = false;
+      setMsg(msg, MODE === 'github' ? 'Збережено. На інших пристроях нова дата з’явиться за 1–2 хвилини.' : 'Опубліковано. Сторінка оновлюється…', 'ok');
+      renderTimer();
+      renderNews();
+      renderAdminTimers();
+      renderAdminList();
+      return true;
+    }, function (err) {
+      busy = false;
+      setTimerBusy(false);
+      setMsg(msg, humanError(err), 'err');
+      return false;
+    });
+  }
+  function copyTimers(tm) {
+    var out = {};
+    Object.keys(tm).forEach(function (k) { out[k] = tm[k]; });
+    return out;
+  }
+  function currentRow(id) {
+    var found = null;
+    compute(new Date()).rows.forEach(function (r) { if (r.ev.id === id) found = r; });
+    return found;
+  }
+  function renderAdminTimers() {
+    var ul = $('timerList');
+    ul.textContent = '';
+    var now = new Date();
+    var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var maxD = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + 300);
+    EVENTS.forEach(function (ev) {
+      var r = currentRow(ev.id);
+      var o = STATE.timers[ev.id];
+      var custom = !!(o && o.for === r.k);
+      var li = document.createElement('li');
+      var t = document.createElement('p');
+      t.className = 't';
+      t.textContent = ev.name;
+      var d = document.createElement('p');
+      d.className = 'd';
+      d.textContent = 'Зараз: ' + fmtDate(r.date) + (r.timed ? ', ' + r.hm : '') + (custom ? '. Змінено вручну, стандартно: ' + fmtShort(ev.start(r.k)) + (ev.time !== '00:00' ? ', ' + ev.time : '') : '');
+      var f = document.createElement('div');
+      f.className = 'when-row';
+      var f1 = document.createElement('div');
+      f1.className = 'field';
+      var lab = document.createElement('label');
+      lab.htmlFor = 'tm-' + ev.id;
+      lab.textContent = 'Нова дата';
+      var inp = document.createElement('input');
+      inp.type = 'date';
+      inp.id = 'tm-' + ev.id;
+      inp.min = isoOf(today0);
+      inp.max = isoOf(maxD);
+      inp.value = isoOf(r.date);
+      f1.appendChild(lab);
+      f1.appendChild(inp);
+      var f2 = document.createElement('div');
+      f2.className = 'field';
+      var lab2 = document.createElement('label');
+      lab2.htmlFor = 'tmt-' + ev.id;
+      lab2.textContent = 'Час';
+      var tin = document.createElement('input');
+      tin.type = 'time';
+      tin.id = 'tmt-' + ev.id;
+      tin.value = r.hm;
+      f2.appendChild(lab2);
+      f2.appendChild(tin);
+      f.appendChild(f1);
+      f.appendChild(f2);
+      var acts = document.createElement('div');
+      acts.className = 'actions';
+      var sv = document.createElement('button');
+      sv.type = 'button'; sv.className = 'btn sm'; sv.textContent = 'Зберегти дату';
+      sv.addEventListener('click', function () {
+        var msg = $('timerMsg');
+        var nowC = new Date();
+        var t0 = new Date(nowC.getFullYear(), nowC.getMonth(), nowC.getDate());
+        var maxC = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + 300);
+        var chosen = parseIso(inp.value);
+        var row = currentRow(ev.id);
+        var hm = tin.value;
+        if (!chosen) { setMsg(msg, 'Виберіть дату.', 'err'); return; }
+        if (!parseHm(hm)) { setMsg(msg, 'Вкажіть час.', 'err'); return; }
+        if (chosen < t0) { setMsg(msg, 'Ця дата вже минула. Виберіть сьогодні або пізніше.', 'err'); return; }
+        if (chosen > maxC) { setMsg(msg, 'Занадто далеко. Найпізніша дата: ' + fmtShort(maxC) + '.', 'err'); return; }
+        if (sameDay(chosen, row.date) && hm === row.hm) { setMsg(msg, 'Дата й час вже такі.', ''); return; }
+        var k = row.k, iso = isoOf(chosen), usual = ev.start(k);
+        saveTimers(function (tm) {
+          var out = copyTimers(tm);
+          if (sameDay(chosen, usual) && hm === ev.time) delete out[ev.id];
+          else {
+            var rec = { for: k, date: iso };
+            if (hm !== ev.time) rec.time = hm;
+            out[ev.id] = rec;
+          }
+          return out;
+        });
+      });
+      acts.appendChild(sv);
+      if (custom) {
+        var rs = document.createElement('button');
+        rs.type = 'button'; rs.className = 'btn ghost sm'; rs.textContent = 'Скинути до стандартної';
+        rs.addEventListener('click', function () {
+          saveTimers(function (tm) { var out = copyTimers(tm); delete out[ev.id]; return out; });
+        });
+        acts.appendChild(rs);
+      }
+      li.appendChild(t);
+      li.appendChild(d);
+      li.appendChild(f);
+      li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
   function renderAdmin() {
     $('loginForm').hidden = unlocked;
     $('adminBox').hidden = !unlocked;
@@ -986,7 +1202,7 @@ input[type="file"]::file-selector-button {
       var cfg = loadCfg();
       if (cfg) { $('ghRepo').value = cfg.repo; $('ghToken').placeholder = 'Токен збережено в цьому браузері'; }
     }
-    if (unlocked) renderAdminList();
+    if (unlocked) { renderAdminList(); renderAdminTimers(); }
   }
 
   $('loginForm').addEventListener('submit', function (ev) {
@@ -1277,6 +1493,7 @@ input[type="file"]::file-selector-button {
   /* ---------- Special day: flying emojis ---------- */
   var EMOJIS = ['🛁', '🚿', '🧼', '🫧', '🧽', '🦆', '💦', '🧴', '🍒', '🎉', '🎊', '🥳', '✨', '🎆', '🍾', '🎁', '🌟', '😎', '🧖', '🪥'];
   var wasToday = null;
+  var wasWaiting = null;
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduceMotion = false; }
 
