@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B3112D">
+<meta name="description" content="Вісник Барбарисівки: лічильники до банних днів Президента.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='41' cy='52' r='16' fill='%23B3112D'/%3E%3Ccircle cx='59' cy='52' r='16' fill='%23B3112D'/%3E%3Ccircle cx='50' cy='68' r='16' fill='%23B3112D'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title data-keep>Коли Рома митиметься</title>
+<link data-keep rel="preconnect" href="https://fonts.googleapis.com">
+<link data-keep rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-keep rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap">
+<style id="site-style" data-keep>
+/* Layout: one narrow column in the original bulletin style. Seal and title on top, then tabs (Відлік, Новини, Адмін). The timer tab opens with a barberry-red card for the nearest date with Roma's portrait and rising bubbles, two compact rows for the other dates, then a freshness gauge. News and admin reuse the same tokens. */
+:root {
+  --bg: #FAF5F7;
+  --surface: #FFFFFF;
+  --fg: #2A1119;
+  --muted: #6F5560;
+  --line: #EBD8DE;
+  --track: #F1E3E8;
+  --accent: #B3112D;
+  --accent-fg: #FFFFFF;
+  --hero: #A80F2B;
+  --hero-2: #7E0A20;
+  --hero-fg: #FFF4F6;
+  --hero-soft: rgba(255, 244, 246, 0.78);
+  --ok: #0B7E93;
+  --warn: #B26A00;
+  --crit: #B3112D;
+  --roma: url("data:image/jpeg;base64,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");
+  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #150A0F;
+    --surface: #22111A;
+    --fg: #F9EAEE;
+    --muted: #B994A2;
+    --line: #3A2230;
+    --track: #33202A;
+    --accent: #FF7088;
+    --accent-fg: #2A0A12;
+    --hero: #8E0B24;
+    --hero-2: #5E0717;
+    --ok: #4CC3D9;
+    --warn: #F0A63C;
+    --crit: #FF7088;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #150A0F;
+  --surface: #22111A;
+  --fg: #F9EAEE;
+  --muted: #B994A2;
+  --line: #3A2230;
+  --track: #33202A;
+  --accent: #FF7088;
+  --accent-fg: #2A0A12;
+  --hero: #8E0B24;
+  --hero-2: #5E0717;
+  --ok: #4CC3D9;
+  --warn: #F0A63C;
+  --crit: #FF7088;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.55 var(--font-body);
+  padding-block: 24px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 720px; margin-inline: auto; display: grid; gap: 22px; }
+.panel { display: grid; gap: 22px; }
+.panel > * { min-width: 0; }
+h1, h2, h3, p { margin: 0; }
+
+.mast { display: flex; align-items: center; gap: 14px; }
+.mast > div { min-width: 0; }
+.seal { width: 64px; height: 64px; flex: none; }
+.seal .ring { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.seal .dots { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+.seal .berry { fill: var(--accent); }
+.seal .shine { fill: #FFFFFF; opacity: 0.55; }
+.seal .stem { fill: none; stroke: var(--ok); stroke-width: 3; stroke-linecap: round; }
+.eyebrow {
+  margin-bottom: 6px;
+  font: 600 0.72rem/1.3 var(--font-body);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+h1 { font: 800 clamp(1.5rem, 6.4vw, 2.4rem)/1.1 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 60ch; }
+
+.tabs { display: flex; gap: 4px; padding: 4px; background: var(--track); border-radius: 12px; }
+.tabs a {
+  flex: 1; min-width: 0; min-height: 44px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 9px; color: var(--muted); text-decoration: none;
+  font-weight: 600; font-size: 0.92rem;
+}
+.tabs a[aria-current="page"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16); }
+.badge {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+  background: var(--accent); color: var(--accent-fg); font-size: 0.72rem; line-height: 20px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Nearest date */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(160deg, var(--hero) 0%, var(--hero-2) 100%);
+  color: var(--hero-fg); border-radius: 20px; padding: 22px 18px 20px;
+}
+.hero > *:not(.bubbles) { position: relative; z-index: 1; }
+.who { display: flex; align-items: center; gap: 14px; }
+.who > div:last-child { min-width: 0; }
+.portrait {
+  width: clamp(72px, 20vw, 104px); aspect-ratio: 1; flex: none; border-radius: 50%;
+  border: 3px solid rgba(255, 244, 246, 0.85);
+  background: var(--roma) center / cover no-repeat;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.hero-label {
+  margin-bottom: 6px; font: 600 0.72rem/1.3 var(--font-body);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--hero-soft);
+}
+.hero h2 { font: 800 clamp(1.4rem, 6vw, 2.2rem)/1.1 var(--font-display); text-wrap: balance; }
+.clock { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.unit { min-width: 0; padding: 12px 4px 10px; text-align: center; background: rgba(255, 255, 255, 0.12); border-radius: 12px; }
+.num { display: block; font: 700 clamp(1.3rem, 6vw, 2.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.cap { display: block; margin-top: 6px; font-size: 0.72rem; color: var(--hero-soft); }
+.hero-event { margin-top: 16px; font-size: 1.02rem; }
+.hero-event strong { font-weight: 600; }
+.hero-note { margin-top: 4px; font-size: 0.92rem; color: var(--hero-soft); }
+
+.bubbles { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.bubble {
+  position: absolute; bottom: -30px; border-radius: 50%; opacity: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%);
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.8; }
+  100% { transform: translate3d(var(--dx, 12px), -440px, 0); opacity: 0; }
+}
+
+.sect { font: 700 0.78rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: -10px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.row h3 { font: 700 0.95rem/1.3 var(--font-display); }
+.row .when { margin-top: 2px; color: var(--muted); font-size: 0.9rem; }
+.row .note { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
+.count { text-align: right; font-variant-numeric: tabular-nums; }
+.count b { font: 700 1.5rem/1 var(--font-display); }
+.count .unit-word { font-size: 0.85rem; color: var(--muted); }
+.count .hms { display: block; margin-top: 4px; font-size: 0.9rem; color: var(--muted); }
+.count .today { color: var(--accent); }
+
+.gauge { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.gauge-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.gauge h3 { font: 700 0.95rem/1.3 var(--font-display); min-width: 0; }
+.pct { font: 800 1.6rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.track { height: 14px; margin: 14px 0 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.fill { height: 100%; width: 0; border-radius: inherit; background: var(--ok); transition: width 0.6s ease; }
+.fill.warn { background: var(--warn); }
+.fill.crit { background: var(--crit); }
+.gauge-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+.gauge-meta span { min-width: 0; }
+.gauge-meta span:last-child { text-align: right; }
+.verdict { margin-top: 12px; font-weight: 500; }
+.foot { color: var(--muted); font-size: 0.85rem; }
+
+/* News and admin */
+.head h2 { font: 800 1.35rem/1.2 var(--font-display); }
+.head p { margin-top: 6px; color: var(--muted); max-width: 60ch; }
+.feed { border-top: 1px solid var(--line); }
+.post { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.post h3 { font: 700 1.05rem/1.3 var(--font-display); text-wrap: balance; overflow-wrap: anywhere; }
+.post-meta { color: var(--muted); font-size: 0.85rem; }
+.post-text { white-space: pre-line; max-width: 62ch; overflow-wrap: anywhere; }
+.empty { padding: 22px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; }
+.box h3 { font: 700 1rem/1.3 var(--font-display); }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: 0.9rem; }
+input[type="text"], input[type="password"], input[type="date"], input[type="time"], textarea {
+  width: 100%; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+}
+textarea { min-height: 130px; resize: vertical; }
+input[type="date"], input[type="time"] { min-height: 46px; }
+.btn {
+  font: 600 0.95rem var(--font-body); min-height: 44px; padding: 0 18px; border-radius: 10px;
+  border: 1px solid transparent; cursor: pointer; background: var(--accent); color: var(--accent-fg);
+}
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.danger { background: transparent; color: var(--crit); border-color: var(--crit); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.msg { min-height: 1.4em; font-size: 0.9rem; color: var(--muted); }
+.msg.err { color: var(--crit); }
+.msg.ok { color: var(--ok); }
+.admin-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.admin-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.admin-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.admin-list .t { font-weight: 600; overflow-wrap: anywhere; }
+.admin-list .d { color: var(--muted); font-size: 0.82rem; }
+.confirm { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.btn.sm { min-height: 40px; padding: 0 12px; font-size: 0.88rem; }
+@media (max-width: 460px) {
+  .admin-list li { grid-template-columns: minmax(0, 1fr); }
+  .confirm { justify-content: flex-start; }
+}
+.timer-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.timer-list li { display: grid; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.timer-list .t { font-weight: 600; }
+.when-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; }
+.when-row .field { min-width: 0; }
+.timer-list .d { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+
+.gallery { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery.g1 { grid-template-columns: minmax(0, 1fr); }
+.gallery.g3 .photo-btn:first-child { grid-column: 1 / -1; }
+.photo-btn { display: block; min-width: 0; padding: 0; border: 0; background: var(--track); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.photo { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; }
+.gallery:not(.g1) .photo { aspect-ratio: 4 / 3; height: auto; }
+.photo.pending { min-height: 140px; color: var(--muted); font-size: 0.85rem; }
+input[type="file"] { width: 100%; font: inherit; color: var(--muted); }
+input[type="file"]::file-selector-button {
+  font: 600 0.9rem var(--font-body); min-height: 40px; padding: 0 14px; margin-right: 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer;
+}
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.thumbs:empty { display: none; }
+.thumb { position: relative; width: 84px; height: 84px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb-x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(0, 0, 0, 0.65); color: #FFFFFF; font-size: 0.8rem; line-height: 1; }
+.hint { color: var(--muted); font-size: 0.82rem; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.9); cursor: zoom-out;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.lb-close {
+  position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255, 255, 255, 0.2); color: #FFFFFF; font-size: 1.1rem;
+}
+.fx { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 50; }
+.fly { position: absolute; line-height: 1; user-select: none; will-change: transform, opacity; }
+.special {
+  margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32);
+}
+.special-text { flex: 1 1 220px; min-width: 0; font-weight: 600; }
+.btn.light { background: rgba(255, 255, 255, 0.2); color: var(--hero-fg); border-color: rgba(255, 255, 255, 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubbles { display: none; }
+  .fill { transition: none; }
+}
+</style>
+
+</head>
+<body>
+<main id="app" data-keep class="page">
+  <div class="fx" id="fx" aria-hidden="true"></div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Фото" hidden>
+    <img id="lightboxImg" alt="">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Закрити">✕</button>
+  </div>
+  <header class="mast">
+    <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="Печатка Барбарисівки">
+      <circle class="ring" cx="50" cy="50" r="46"></circle>
+      <circle class="dots" cx="50" cy="50" r="38"></circle>
+      <path class="stem" d="M50 40 C49 32 53 27 60 25"></path>
+      <circle class="berry" cx="41" cy="52" r="10"></circle>
+      <circle class="berry" cx="59" cy="52" r="10"></circle>
+      <circle class="berry" cx="50" cy="66" r="10"></circle>
+      <circle class="shine" cx="37.5" cy="48.5" r="2.6"></circle>
+      <circle class="shine" cx="55.5" cy="48.5" r="2.6"></circle>
+      <circle class="shine" cx="46.5" cy="62.5" r="2.6"></circle>
+    </svg>
+    <div>
+      <p class="eyebrow">Барбарисівка · офіційний вісник</p>
+      <h1>Коли Рома митиметься</h1>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Розділи сайту">
+    <a id="tab-timer" href="#timer" aria-current="page">Відлік</a>
+    <a id="tab-news" href="#news">Новини <span class="badge" id="newsBadge" hidden>0</span></a>
+    <a id="tab-admin" href="#admin">Адмін</a>
+  </nav>
+
+  <section id="panel-timer" class="panel">
+    <p class="lede">Президент Барбарисівки Роман Плиска миється у три державні дати. Лічильники нижче рахують самі й щороку переходять на наступний рік.</p>
+
+    <section class="hero" aria-label="Найближче миття">
+      <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+      <div class="who">
+        <div class="portrait" role="img" aria-label="Роман Плиска, Президент Барбарисівки"></div>
+        <div>
+          <p class="hero-label">Президент Барбарисівки Роман Плиска</p>
+          <h2 id="hTitle">Рома буде митися через…</h2>
+        </div>
+      </div>
+      <div class="clock" role="timer" aria-live="off">
+        <div class="unit"><span class="num" id="hD">0</span><span class="cap" id="hDc">днів</span></div>
+        <div class="unit"><span class="num" id="hH">00</span><span class="cap" id="hHc">годин</span></div>
+        <div class="unit"><span class="num" id="hM">00</span><span class="cap" id="hMc">хвилин</span></div>
+        <div class="unit"><span class="num" id="hS">00</span><span class="cap" id="hSc">секунд</span></div>
+      </div>
+      <p class="hero-event"><strong id="hEvent">перед Новим роком</strong> · <span id="hDate">&nbsp;</span></p>
+      <p class="hero-note" id="hNote">&nbsp;</p>
+      <div class="special" id="special" hidden>
+        <p class="special-text">🎉 Сьогодні особлива подія: Рома миється! 🛁</p>
+        <button class="btn light" id="replayFx" type="button">🎉 Ще раз</button>
+      </div>
+    </section>
+
+    <h2 class="sect">Інші банні дати</h2>
+    <ul class="list" id="others"></ul>
+
+    <section class="gauge" aria-label="Рівень свіжості Президента">
+      <div class="gauge-head">
+        <h3>Рівень свіжості Президента</h3>
+        <span class="pct" id="gPct">0%</span>
+      </div>
+      <div class="track" id="gTrack" role="meter" aria-label="Рівень свіжості" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="fill" id="gFill"></div>
+      </div>
+      <div class="gauge-meta"><span id="gFrom">&nbsp;</span><span id="gTo">&nbsp;</span></div>
+      <p class="verdict" id="gVerdict">&nbsp;</p>
+    </section>
+
+    <p class="foot">Пасха рахується за православним календарем, час за годинником вашого пристрою.</p>
+  </section>
+
+  <section id="panel-news" class="panel" hidden>
+    <div class="head">
+      <h2>Новини Барбарисівки</h2>
+      <p>Повідомлення від адміністрації. Найновіші зверху.</p>
+    </div>
+    <div class="feed" id="newsList"></div>
+  </section>
+
+  <section id="panel-admin" class="panel" hidden>
+    <div class="head">
+      <h2>Адміністрація</h2>
+      <p>Тут адміністратор Барбарисівки публікує новини.</p>
+    </div>
+
+    <form id="loginForm" class="box" autocomplete="off">
+      <h3>Вхід для адміністратора</h3>
+      <div class="field">
+        <label for="pw">Пароль</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="actions">
+        <button id="loginBtn" class="btn" type="submit">Увійти</button>
+      </div>
+      <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div id="adminBox" hidden>
+      <form id="postForm" class="box" autocomplete="off">
+        <div class="admin-top">
+          <h3 id="formTitle">Нова новина</h3>
+          <button id="logout" class="btn ghost" type="button">Вийти</button>
+        </div>
+        <div class="field">
+          <label for="postTitle">Заголовок</label>
+          <input id="postTitle" type="text" maxlength="90">
+        </div>
+        <div class="field">
+          <label for="postText">Текст</label>
+          <textarea id="postText" maxlength="1500"></textarea>
+        </div>
+        <div class="field">
+          <label for="postPhotos">Фото (до 4)</label>
+          <input id="postPhotos" type="file" accept="image/*" multiple>
+          <div class="thumbs" id="photoPreview"></div>
+          <p class="hint">Фото стискаються автоматично перед завантаженням.</p>
+        </div>
+        <div class="actions">
+          <button id="postBtn" class="btn" type="submit">Опублікувати</button>
+          <button id="cancelEdit" class="btn ghost" type="button" hidden>Скасувати редагування</button>
+        </div>
+        <p class="msg" id="postMsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="box" id="timersBox" style="margin-top:22px">
+        <h3>Дати відліків</h3>
+        <p class="msg">Змініть дату чи час найближчого миття, якщо Рома помиється раніше чи пізніше. Після цієї дати відлік сам перейде на наступний рік.</p>
+        <ul class="timer-list" id="timerList"></ul>
+        <p class="msg" id="timerMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <form id="ghForm" class="box" style="margin-top:22px" autocomplete="off" hidden>
+        <h3>Підключення до GitHub</h3>
+        <p class="msg">Новини зберігаються у файлі news.json у вашому репозиторії. Токен лишається лише в цьому браузері.</p>
+        <div class="field">
+          <label for="ghRepo">Репозиторій</label>
+          <input id="ghRepo" type="text" placeholder="логін/назва-репозиторію" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="ghToken">Токен доступу</label>
+          <input id="ghToken" type="password" autocomplete="off">
+        </div>
+        <div class="actions">
+          <button id="ghSave" class="btn ghost" type="submit">Зберегти підключення</button>
+          <button id="ghForget" class="btn ghost" type="button">Забути токен</button>
+        </div>
+        <p class="msg" id="ghMsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="box" style="margin-top:22px">
+        <h3>Святковий ефект</h3>
+        <p class="msg">У банний день при відкритті сторінки вилітають емодзі. Тут можна подивитися, як це виглядає.</p>
+        <div class="actions">
+          <button id="previewFx" class="btn ghost" type="button">Запустити емодзі</button>
+        </div>
+      </div>
+
+      <h2 class="sect" style="margin-top:22px;margin-bottom:10px">Опубліковані новини</h2>
+      <ul class="admin-list" id="adminList"></ul>
+    </div>
+  </section>
+</main>
+
+<script id="state-json" type="application/json" data-keep>{"news": [{"id": "nseed", "title": "Вісник Барбарисівки відкрито", "text": "Адміністрація запустила лічильники до банних днів Президента: переддень Нового року (31 грудня), Пасха і день народження 12 травня.\n\nНовини з'являтимуться тут.", "ts": "2026-12-30T19:27:57.000Z"}]}</script>
+<script id="app-js" data-keep>
+(function () {
+  'use strict';
+
+  // Static markup as authored, captured before anything renders into it.
+  var MAIN_HTML = document.getElementById('app').outerHTML;
+
+  var ADMIN = { salt: 'c7e7d816ba89f3366770628db704cbf5', iter: 100000, hash: 'ffbf72e7574be848581c2867a26f767fe5936607fc457c1cc2a35b8503e31bc3' };
+  var MODE = 'github';
+  var RESET_FALLBACK = ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+  var DAY = 86400000;
+  var TABS = ['timer', 'news', 'admin'];
+
+  function $(id) { return document.getElementById(id); }
+  function setText(el, t) { if (el.textContent !== t) el.textContent = t; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function sget(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) {
+    try {
+      if (v === null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v);
+    } catch (e) { /* storage may be blocked */ }
+  }
+
+  /* ---------- State ---------- */
+  var TIMER_IDS = ['ny', 'easter', 'bday'];
+  function parseIso(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 2000 || y > 2100) return null;
+    var dt = new Date(y, mo - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d ? dt : null;
+  }
+  function parseHm(s) {
+    var m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(s || ''));
+    return m ? [+m[1], +m[2]] : null;
+  }
+  function isoOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  // Manual date changes, e.g. { ny: { for: 2026, date: '2027-01-02' } }:
+  // "for" is the year of the usual date that was moved, so the change ends by itself once that date has passed.
+  // An optional "time" (HH:MM) replaces the usual time of day.
+  function cleanTimers(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    TIMER_IDS.forEach(function (id) {
+      var o = raw[id];
+      if (!o || typeof o !== 'object') return;
+      if (typeof o.for === 'number' && o.for % 1 === 0 && o.for >= 2000 && o.for <= 2100 && parseIso(o.date)) {
+        var rec = { for: o.for, date: o.date };
+        if (parseHm(o.time)) rec.time = o.time;
+        out[id] = rec;
+      }
+    });
+    return out;
+  }
+  var STATE = { news: [], timers: {} };
+  try {
+    var parsed = JSON.parse($('state-json').textContent);
+    if (parsed && Array.isArray(parsed.news)) STATE = { news: parsed.news, timers: cleanTimers(parsed.timers) };
+  } catch (e) { /* keep empty state */ }
+  var newsLoaded = MODE !== 'github';
+
+  /* ---------- Countdown ---------- */
+  var FORMS = {
+    d: ['день', 'дні', 'днів'],
+    h: ['година', 'години', 'годин'],
+    m: ['хвилина', 'хвилини', 'хвилин'],
+    s: ['секунда', 'секунди', 'секунд']
+  };
+  function plural(n, f) {
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return f[0];
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return f[1];
+    return f[2];
+  }
+  // Orthodox Easter: Julian computus plus 13 days (valid 1900-2099).
+  function orthodoxEaster(y) {
+    var a = y % 4, b = y % 7, c = y % 19;
+    var d = (19 * c + 15) % 30;
+    var e = (2 * a + 4 * b - d + 34) % 7;
+    var m = Math.floor((d + e + 114) / 31);
+    var day = ((d + e + 114) % 31) + 1;
+    return new Date(y, m - 1, day + 13);
+  }
+  var EVENTS = [
+    { id: 'ny', name: 'Переддень Нового року', on: 'перед Новим роком', note: 'Останнє миття року, щоб зустріти Новий рік чистим.', time: '23:59',
+      start: function (y) { return new Date(y, 11, 31); } },
+    { id: 'easter', name: 'Пасха', on: 'на Пасху', note: 'Свято світле, тож і Президент має бути світлий.', time: '00:00',
+      start: orthodoxEaster },
+    { id: 'bday', name: 'День народження', on: 'на день народження', note: 'Іменинне миття з барбарисовим гелем для душу.', time: '00:00',
+      start: function (y) { return new Date(y, 4, 12); } }
+  ];
+
+  var dateFmt = null;
+  try {
+    dateFmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  } catch (e) { dateFmt = null; }
+  function fmtDate(d) {
+    if (!dateFmt) return d.toLocaleDateString();
+    return dateFmt.format(d).replace(/\s*р\.$/, '');
+  }
+  function fmtShort(d) {
+    return d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*р\.$/, '');
+  }
+  function parts(ms) {
+    if (ms < 0) ms = 0;
+    return {
+      d: Math.floor(ms / DAY),
+      h: Math.floor((ms % DAY) / 3600000),
+      m: Math.floor((ms % 3600000) / 60000),
+      s: Math.floor((ms % 60000) / 1000)
+    };
+  }
+  // The washing of an event in year k: its day, the exact moment, and the time as "HH:MM".
+  // The usual date and time can be moved by the admin.
+  function occ(ev, k) {
+    var o = STATE.timers && STATE.timers[ev.id];
+    var day = ev.start(k), hm = ev.time;
+    if (o && o.for === k) {
+      var d = parseIso(o.date);
+      if (d) day = d;
+      if (parseHm(o.time)) hm = o.time;
+    }
+    var tm = parseHm(hm);
+    return { day: day, when: new Date(day.getFullYear(), day.getMonth(), day.getDate(), tm[0], tm[1]), hm: hm, k: k };
+  }
+  function compute(now) {
+    var y = now.getFullYear();
+    var rows = [], from = null, fromEv = null, to = null;
+    EVENTS.forEach(function (ev) {
+      var cur = null, next = null;
+      for (var k = y - 1; k <= y + 1; k++) {
+        var o = occ(ev, k);
+        var e = new Date(o.day.getFullYear(), o.day.getMonth(), o.day.getDate() + 1);
+        if (o.day <= now && now < e) { cur = o; cur.e = e; }
+        else if (o.day > now && (!next || o.day < next.day)) next = o;
+        if (o.when <= now && (!from || o.when > from)) { from = o.when; fromEv = ev; }
+        if (o.when > now && (!to || o.when < to)) to = o.when;
+      }
+      var o2 = cur || next;
+      if (!o2) return;
+      // On the washing day the countdown runs to the moment of washing, and after it to the end of the day.
+      var before = !!cur && now < cur.when;
+      rows.push({ ev: ev, today: !!cur, before: before, date: o2.day, hm: o2.hm, timed: o2.hm !== '00:00', k: o2.k,
+        target: cur ? (before ? cur.when : cur.e) : next.when });
+    });
+    rows.sort(function (a, b) { return (a.date - b.date) || (a.target - b.target); });
+    return { rows: rows, from: from, fromEv: fromEv, to: to };
+  }
+  function verdictFor(p) {
+    if (p >= 90) return 'Сяє, як свіжа барбарисина.';
+    if (p >= 70) return 'Свіжий, державні справи в порядку.';
+    if (p >= 45) return 'Тримається гідно.';
+    if (p >= 25) return 'Помітно, що час іде.';
+    if (p >= 10) return 'Радники вже тактовно відчиняють вікна.';
+    return 'Держава на межі. Банний день близько.';
+  }
+
+  var el = {
+    title: $('hTitle'), event: $('hEvent'), date: $('hDate'), note: $('hNote'),
+    d: $('hD'), h: $('hH'), m: $('hM'), s: $('hS'),
+    dc: $('hDc'), hc: $('hHc'), mc: $('hMc'), sc: $('hSc'),
+    others: $('others'),
+    pct: $('gPct'), fill: $('gFill'), track: $('gTrack'),
+    from: $('gFrom'), to: $('gTo'), verdict: $('gVerdict')
+  };
+  var listKey = '';
+
+  function renderTimer() {
+    if (MODE === 'github' && !newsLoaded) {
+      // Manual date changes live in news.json: show dashes until they are known, never a wrong countdown.
+      setText(el.d, '–'); setText(el.h, '––'); setText(el.m, '––'); setText(el.s, '––');
+      return;
+    }
+    var now = new Date();
+    var c = compute(now);
+    var rows = c.rows, top = rows[0];
+    var p = parts(top.target - now);
+
+    var isToday = !!top.today;
+    var sp = $('special');
+    if (sp.hidden === isToday) sp.hidden = !isToday;
+    if (isToday && wasToday !== true) fireFx(false);
+    wasToday = isToday;
+    // The countdown reaching zero on the washing day: the emojis fly again.
+    var waiting = isToday && top.before;
+    if (isToday && wasWaiting === true && !waiting) fireFx(false);
+    wasWaiting = waiting;
+
+    setText(el.title, top.today ? (top.before ? 'Сьогодні банний день! Рома миється через…' : 'Рома миється! Банний день закінчиться через…') : 'Рома буде митися через…');
+    setText(el.event, top.ev.on);
+    setText(el.date, fmtDate(top.date) + (top.timed ? ', ' + top.hm : ''));
+    setText(el.d, '' + p.d);
+    setText(el.h, pad(p.h));
+    setText(el.m, pad(p.m));
+    setText(el.s, pad(p.s));
+    setText(el.dc, plural(p.d, FORMS.d));
+    setText(el.hc, plural(p.h, FORMS.h));
+    setText(el.mc, plural(p.m, FORMS.m));
+    setText(el.sc, plural(p.s, FORMS.s));
+    setText(el.note, top.ev.note);
+
+    var rest = rows.slice(1);
+    var key = rows.map(function (r) { return r.ev.id + (r.today ? '!' : ''); }).join(',');
+    if (key !== listKey) {
+      listKey = key;
+      el.others.innerHTML = rest.map(function (r) {
+        return '<li class="row">' +
+          '<div><h3>Рома буде митися ' + r.ev.on + '</h3><p class="when" data-k="when"></p></div>' +
+          '<div class="count"><span data-k="big"></span><span class="hms" data-k="hms"></span></div>' +
+          '<p class="note">' + r.ev.note + '</p></li>';
+      }).join('');
+    }
+    var lis = el.others.children;
+    rest.forEach(function (r, i) {
+      var li = lis[i];
+      if (!li) return;
+      var pp = parts(r.target - now);
+      var big = li.querySelector('[data-k="big"]');
+      var hms = li.querySelector('[data-k="hms"]');
+      setText(li.querySelector('[data-k="when"]'), fmtDate(r.date) + (r.timed ? ', ' + r.hm : ''));
+      if (r.today) {
+        big.innerHTML = '<b class="today">Сьогодні!</b>';
+        setText(hms, 'ще ' + pad(pp.h) + ':' + pad(pp.m) + ':' + pad(pp.s));
+      } else {
+        big.innerHTML = '<b>через ' + pp.d + '</b> <span class="unit-word">' + plural(pp.d, FORMS.d) + '</span>';
+        setText(hms, pad(pp.h) + ':' + pad(pp.m) + ':' + pad(pp.s));
+      }
+    });
+
+    var span = c.to - c.from;
+    var pct = span > 0 ? Math.round(100 * (1 - (now - c.from) / span)) : 100;
+    pct = Math.max(0, Math.min(100, pct));
+    setText(el.pct, pct + '%');
+    el.fill.style.width = pct + '%';
+    el.fill.className = 'fill' + (pct < 30 ? ' crit' : pct < 60 ? ' warn' : '');
+    el.track.setAttribute('aria-valuenow', '' + pct);
+    setText(el.from, 'Востаннє: ' + c.fromEv.name + ', ' + fmtShort(c.from));
+    setText(el.to, 'Далі: ' + top.ev.name);
+    setText(el.verdict, verdictFor(pct));
+  }
+
+  var box = $('bubbles');
+  for (var i = 0; i < 14; i++) {
+    var b = document.createElement('span');
+    var size = 8 + Math.round(Math.random() * 20);
+    b.className = 'bubble';
+    b.style.width = size + 'px';
+    b.style.height = size + 'px';
+    b.style.left = Math.round(Math.random() * 96) + '%';
+    b.style.animationDuration = (7 + Math.random() * 7).toFixed(1) + 's';
+    b.style.animationDelay = '-' + (Math.random() * 12).toFixed(1) + 's';
+    b.style.setProperty('--dx', Math.round(-20 + Math.random() * 40) + 'px');
+    box.appendChild(b);
+  }
+
+  /* ---------- Tabs ---------- */
+  function currentTab() {
+    var h = (location.hash || '').replace('#', '');
+    return TABS.indexOf(h) >= 0 ? h : 'timer';
+  }
+  function showTab() {
+    var t = currentTab();
+    TABS.forEach(function (n) {
+      $('panel-' + n).hidden = n !== t;
+      var a = $('tab-' + n);
+      if (n === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  TABS.forEach(function (n) {
+    $('tab-' + n).addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (location.hash !== '#' + n) location.hash = n;
+      showTab();
+    });
+  });
+  window.addEventListener('hashchange', showTab);
+
+  /* ---------- News ---------- */
+  function stampOf(item) {
+    var t = Date.parse(item.ts);
+    return isNaN(t) ? 0 : t;
+  }
+  function sortedNews() {
+    return STATE.news.slice().sort(function (a, b) { return stampOf(b) - stampOf(a); });
+  }
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return fmtShort(d) + ', ' + d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+  }
+  var LOCAL_PHOTOS = {};
+  function safePhoto(src) {
+    src = String(src || '');
+    if (/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(src)) return src;
+    if (/^news\/[A-Za-z0-9._-]+$/.test(src)) return src;
+    return '';
+  }
+  function photosOf(item) {
+    return (Array.isArray(item.photos) ? item.photos : []).map(safePhoto).filter(Boolean).slice(0, 8);
+  }
+  var lightbox = $('lightbox');
+  function openLightbox(src, alt) {
+    $('lightboxImg').src = src;
+    $('lightboxImg').alt = alt || '';
+    lightbox.hidden = false;
+    $('lbClose').focus();
+  }
+  function closeLightbox() {
+    lightbox.hidden = true;
+    $('lightboxImg').removeAttribute('src');
+  }
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
+  function renderGallery(item) {
+    var list = photosOf(item);
+    if (!list.length) return null;
+    var g = document.createElement('div');
+    g.className = 'gallery g' + Math.min(list.length, 4);
+    list.forEach(function (src, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'photo-btn';
+      b.setAttribute('aria-label', 'Відкрити фото ' + (i + 1) + ' з ' + list.length);
+      var im = document.createElement('img');
+      im.className = 'photo';
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      im.alt = 'Фото до новини «' + (item.title || '') + '»';
+      im.src = LOCAL_PHOTOS[src] || src;
+      im.addEventListener('error', function () { im.classList.add('pending'); });
+      b.appendChild(im);
+      b.addEventListener('click', function () { openLightbox(im.currentSrc || im.src, im.alt); });
+      g.appendChild(b);
+    });
+    return g;
+  }
+
+  function renderNews() {
+    var list = sortedNews();
+    var badge = $('newsBadge');
+    badge.hidden = !newsLoaded || list.length === 0;
+    setText(badge, '' + list.length);
+    var host = $('newsList');
+    host.textContent = '';
+    if (!newsLoaded) {
+      var wait = document.createElement('p');
+      wait.className = 'empty';
+      wait.textContent = 'Завантажую новини…';
+      host.appendChild(wait);
+      return;
+    }
+    if (!list.length) {
+      var e = document.createElement('p');
+      e.className = 'empty';
+      e.textContent = 'Новин поки немає. Адміністрація Барбарисівки зберігає урочисте мовчання.';
+      host.appendChild(e);
+      return;
+    }
+    list.forEach(function (item) {
+      var art = document.createElement('article');
+      art.className = 'post';
+      var h = document.createElement('h3');
+      h.textContent = item.title || 'Без заголовка';
+      var m = document.createElement('p');
+      m.className = 'post-meta';
+      m.textContent = fmtStamp(item.ts) + (item.edited ? ' · змінено' : '');
+      var t = document.createElement('p');
+      t.className = 'post-text';
+      t.textContent = item.text || '';
+      art.appendChild(h);
+      art.appendChild(m);
+      art.appendChild(t);
+      var gal = renderGallery(item);
+      if (gal) art.appendChild(gal);
+      host.appendChild(art);
+    });
+  }
+
+  /* ---------- Saving the page (admin) ---------- */
+  function stateForDoc(state) {
+    var st = { news: state.news };
+    if (state.timers && Object.keys(state.timers).length) st.timers = state.timers;
+    return st;
+  }
+  function buildDoc(state) {
+    var resetEl = document.head ? document.head.querySelector('style:not(#site-style)') : null;
+    var reset = resetEl && /color-scheme/.test(resetEl.textContent) ? resetEl.textContent : RESET_FALLBACK;
+    var out = ['<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>', reset, '</style></head><body>'];
+    var keep = document.querySelectorAll('[data-keep]');
+    for (var k = 0; k < keep.length; k++) {
+      var n = keep[k];
+      if (n.id === 'app') out.push(MAIN_HTML);
+      else if (n.id === 'state-json') out.push('<script id="state-json" type="application/json" data-keep>' + JSON.stringify(stateForDoc(state)).replace(/</g, '\\u003c') + '<\/script>');
+      else if (n.id === 'app-js') out.push('<script id="app-js" data-keep>' + n.textContent + '<\/script>');
+      else out.push(n.outerHTML);
+    }
+    out.push('</body></html>');
+    return out.join('');
+  }
+  function getArtifact() {
+    if (!window.claude || typeof window.claude.use !== 'function') return Promise.resolve(null);
+    return window.claude.use('artifact').then(function (a) { return a || null; }, function () { return null; });
+  }
+  function humanError(err) {
+    var c = err && err.code;
+    if (c === 'not_writer' || c === 'not_granted' || c === 'capability_disabled' || c === 'capability_removed' || c === 'not_declared' || c === 'unavailable') {
+      return 'Пароль вірний, але зберегти зміни може лише власник сторінки. Відкрийте її зі свого акаунта Claude.';
+    }
+    if (c === 'no_config') return 'Спершу підключіть GitHub нижче: вкажіть репозиторій і токен.';
+    if (c === 'gh_401') return 'GitHub не прийняв токен. Створіть новий і збережіть підключення знову.';
+    if (c === 'gh_403') return 'У токена немає права запису або вичерпано ліміт GitHub. Потрібне право Contents: Read and write.';
+    if (c === 'gh_404') return 'GitHub не знайшов репозиторій. Перевірте назву й що токен має до нього доступ.';
+    if (c === 'gh_409' || c === 'gh_422') return 'Файл news.json щойно змінили. Спробуйте ще раз.';
+    if (c === 'network') return 'Немає зв’язку з GitHub. Спробуйте ще раз.';
+    if (c === 'gone') return 'Цієї новини вже немає: її видалили. Оновіть сторінку.';
+    if (c === 'conflict') return 'Сторінку щойно оновили. Вона перезавантажиться, тоді повторіть дію.';
+    if (c === 'rate_limited') return 'Забагато збережень поспіль. Зачекайте хвилину.';
+    if (c === 'too_large') return 'Сторінка завелика. Видаліть старі новини.';
+    return 'Не вдалося зберегти. Спробуйте ще раз.';
+  }
+  function setMsg(node, text, kind) {
+    node.textContent = text;
+    node.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  var busy = false;
+  var pendingDelete = null;
+  /* GitHub storage (standalone build): news live in news.json in the repository. */
+  function loadCfg() {
+    try {
+      var raw = window.localStorage.getItem('barb-gh');
+      var c = raw ? JSON.parse(raw) : null;
+      return c && c.repo && c.token ? c : null;
+    } catch (e) { return null; }
+  }
+  function storeCfg(c) {
+    try {
+      if (c) window.localStorage.setItem('barb-gh', JSON.stringify(c)); else window.localStorage.removeItem('barb-gh');
+      return true;
+    } catch (e) { return false; }
+  }
+  function ghErr(status) { var e = new Error('github ' + status); e.code = 'gh_' + status; return e; }
+  function ghFetch(method, url, token, body) {
+    var opts = { method: method, headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28' } };
+    if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    return fetch(url, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, ok: r.ok, json: j }; });
+    });
+  }
+  function toBase64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function fromBase64(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  // Reads the current news.json from GitHub first, so a stale copy on screen never overwrites newer data.
+  // mutate gets { news, timers } and returns the next { news, timers }.
+  function saveGithub(mutate, message) {
+    var cfg = loadCfg();
+    if (!cfg) { var ce = new Error('no config'); ce.code = 'no_config'; return Promise.reject(ce); }
+    var url = 'https://api.github.com/repos/' + cfg.repo + '/contents/news.json';
+    return ghFetch('GET', url, cfg.token).then(function (cur) {
+      var data = { news: STATE.news, timers: STATE.timers };
+      var sha = null;
+      if (cur.ok) {
+        sha = cur.json && cur.json.sha ? cur.json.sha : null;
+        try {
+          var parsed = JSON.parse(fromBase64(cur.json.content || ''));
+          if (parsed && Array.isArray(parsed.news)) data = { news: parsed.news, timers: cleanTimers(parsed.timers) };
+        } catch (pe) { /* keep the data on screen */ }
+      } else if (cur.status !== 404) {
+        throw ghErr(cur.status);
+      }
+      var res0 = mutate(data);
+      var next = { news: res0.news, timers: cleanTimers(res0.timers) };
+      var file = { news: next.news };
+      if (Object.keys(next.timers).length) file.timers = next.timers;
+      var body = { message: message || 'Новини Барбарисівки', content: toBase64(JSON.stringify(file, null, 2) + '\n') };
+      if (sha) body.sha = sha;
+      return ghFetch('PUT', url, cfg.token, body).then(function (res) {
+        if (!res.ok) throw ghErr(res.status);
+        return next;
+      });
+    }).catch(function (err) {
+      if (err && err.code) throw err;
+      var ne = new Error('network'); ne.code = 'network'; throw ne;
+    });
+  }
+  function persistData(mutate, message) {
+    if (MODE === 'github') return saveGithub(mutate, message);
+    var res0 = mutate({ news: STATE.news, timers: STATE.timers });
+    var next = { news: res0.news, timers: cleanTimers(res0.timers) };
+    return getArtifact().then(function (art) {
+      if (!art) { var e = new Error('no artifact capability'); e.code = 'unavailable'; throw e; }
+      return art.publish(buildDoc(next));
+    }).then(function () { return next; });
+  }
+  function persist(mutate) {
+    return persistData(function (d) { return { news: mutate(d.news), timers: d.timers }; });
+  }
+  function loadNewsFile() {
+    if (MODE !== 'github') return;
+    function finish(list, timers) {
+      if (list) STATE = { news: list, timers: cleanTimers(timers) };
+      newsLoaded = true;
+      renderNews();
+      renderAdmin();
+      renderTimer();
+    }
+    setTimeout(function () { if (!newsLoaded) finish(null); }, 6000);
+    fetch('news.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) {
+        var good = j && Array.isArray(j.news);
+        finish(good ? j.news : null, good ? j.timers : null);
+      }, function () { finish(null); });
+  }
+
+  function save(mutate, msgNode, prepare) {
+    if (busy) return Promise.resolve(false);
+    busy = true;
+    $('postBtn').disabled = true;
+    setMsg(msgNode, 'Публікую…', '');
+    return Promise.resolve(prepare ? prepare() : null).then(function () { return persist(mutate); }).then(function (nextState) {
+      STATE = nextState;
+      pendingDelete = null;
+      setMsg(msgNode, MODE === 'github' ? 'Збережено в GitHub. На сайті зміни з’являться за 1–2 хвилини.' : 'Опубліковано. Сторінка оновлюється…', 'ok');
+      renderNews();
+      renderAdminList();
+      busy = false;
+      $('postBtn').disabled = false;
+      return true;
+    }, function (err) {
+      busy = false;
+      $('postBtn').disabled = false;
+      setMsg(msgNode, humanError(err), 'err');
+      return false;
+    });
+  }
+
+  /* ---------- Admin ---------- */
+  var unlocked = sget('barb-adm') === '1';
+
+  function hexToBytes(h) {
+    var a = new Uint8Array(h.length / 2);
+    for (var q = 0; q < a.length; q++) a[q] = parseInt(h.substr(q * 2, 2), 16);
+    return a;
+  }
+  function toHex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  }
+  function checkPassword(pw) {
+    if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) {
+      var e = new Error('no crypto'); e.code = 'nocrypto';
+      return Promise.reject(e);
+    }
+    return window.crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits'])
+      .then(function (key) {
+        return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: hexToBytes(ADMIN.salt), iterations: ADMIN.iter, hash: 'SHA-256' }, key, 256);
+      })
+      .then(function (bits) { return toHex(bits) === ADMIN.hash; });
+  }
+
+  function renderAdminList() {
+    var ul = $('adminList');
+    ul.textContent = '';
+    var list = sortedNews();
+    if (!list.length) {
+      var li0 = document.createElement('li');
+      var p0 = document.createElement('p');
+      p0.className = 'd';
+      p0.textContent = 'Новин ще немає.';
+      li0.appendChild(p0);
+      ul.appendChild(li0);
+      return;
+    }
+    list.forEach(function (item) {
+      var li = document.createElement('li');
+      var info = document.createElement('div');
+      var t = document.createElement('p');
+      t.className = 't';
+      t.textContent = item.title || 'Без заголовка';
+      var d = document.createElement('p');
+      d.className = 'd';
+      d.textContent = fmtStamp(item.ts) + (photosOf(item).length ? ' · фото: ' + photosOf(item).length : '');
+      info.appendChild(t);
+      info.appendChild(d);
+      li.appendChild(info);
+      var actions = document.createElement('div');
+      if (pendingDelete === item.id) {
+        actions.className = 'confirm';
+        var yes = document.createElement('button');
+        yes.type = 'button'; yes.className = 'btn danger sm'; yes.textContent = 'Так, видалити';
+        yes.addEventListener('click', function () {
+          save(function (list) { return list.filter(function (x) { return x.id !== item.id; }); }, $('postMsg')).then(function (done) { if (done) removeRemotePhotos(item); });
+        });
+        var no = document.createElement('button');
+        no.type = 'button'; no.className = 'btn ghost sm'; no.textContent = 'Скасувати';
+        no.addEventListener('click', function () { pendingDelete = null; renderAdminList(); });
+        actions.appendChild(yes);
+        actions.appendChild(no);
+      } else {
+        actions.className = 'confirm';
+        var ed = document.createElement('button');
+        ed.type = 'button'; ed.className = 'btn ghost sm'; ed.textContent = 'Редагувати';
+        ed.addEventListener('click', function () { if (!busy) startEdit(item); });
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'btn ghost sm'; del.textContent = 'Видалити';
+        del.addEventListener('click', function () { pendingDelete = item.id; renderAdminList(); });
+        actions.appendChild(ed);
+        actions.appendChild(del);
+      }
+      li.appendChild(actions);
+      ul.appendChild(li);
+    });
+  }
+  function setTimerBusy(flag) {
+    Array.prototype.forEach.call($('timerList').querySelectorAll('button'), function (b) { b.disabled = flag; });
+  }
+  function saveTimers(mutate) {
+    var msg = $('timerMsg');
+    if (busy) { setMsg(msg, 'Зачекайте, іде збереження…', 'err'); return Promise.resolve(false); }
+    busy = true;
+    setTimerBusy(true);
+    setMsg(msg, 'Зберігаю…', '');
+    return persistData(function (d) { return { news: d.news, timers: mutate(d.timers) }; }, 'Дати відліків Барбарисівки').then(function (next) {
+      STATE = next;
+      busy = false;
+      setMsg(msg, MODE === 'github' ? 'Збережено. На інших пристроях нова дата з’явиться за 1–2 хвилини.' : 'Опубліковано. Сторінка оновлюється…', 'ok');
+      renderTimer();
+      renderNews();
+      renderAdminTimers();
+      renderAdminList();
+      return true;
+    }, function (err) {
+      busy = false;
+      setTimerBusy(false);
+      setMsg(msg, humanError(err), 'err');
+      return false;
+    });
+  }
+  function copyTimers(tm) {
+    var out = {};
+    Object.keys(tm).forEach(function (k) { out[k] = tm[k]; });
+    return out;
+  }
+  function currentRow(id) {
+    var found = null;
+    compute(new Date()).rows.forEach(function (r) { if (r.ev.id === id) found = r; });
+    return found;
+  }
+  function renderAdminTimers() {
+    var ul = $('timerList');
+    ul.textContent = '';
+    var now = new Date();
+    var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var maxD = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + 300);
+    EVENTS.forEach(function (ev) {
+      var r = currentRow(ev.id);
+      var o = STATE.timers[ev.id];
+      var custom = !!(o && o.for === r.k);
+      var li = document.createElement('li');
+      var t = document.createElement('p');
+      t.className = 't';
+      t.textContent = ev.name;
+      var d = document.createElement('p');
+      d.className = 'd';
+      d.textContent = 'Зараз: ' + fmtDate(r.date) + (r.timed ? ', ' + r.hm : '') + (custom ? '. Змінено вручну, стандартно: ' + fmtShort(ev.start(r.k)) + (ev.time !== '00:00' ? ', ' + ev.time : '') : '');
+      var f = document.createElement('div');
+      f.className = 'when-row';
+      var f1 = document.createElement('div');
+      f1.className = 'field';
+      var lab = document.createElement('label');
+      lab.htmlFor = 'tm-' + ev.id;
+      lab.textContent = 'Нова дата';
+      var inp = document.createElement('input');
+      inp.type = 'date';
+      inp.id = 'tm-' + ev.id;
+      inp.min = isoOf(today0);
+      inp.max = isoOf(maxD);
+      inp.value = isoOf(r.date);
+      f1.appendChild(lab);
+      f1.appendChild(inp);
+      var f2 = document.createElement('div');
+      f2.className = 'field';
+      var lab2 = document.createElement('label');
+      lab2.htmlFor = 'tmt-' + ev.id;
+      lab2.textContent = 'Час';
+      var tin = document.createElement('input');
+      tin.type = 'time';
+      tin.id = 'tmt-' + ev.id;
+      tin.value = r.hm;
+      f2.appendChild(lab2);
+      f2.appendChild(tin);
+      f.appendChild(f1);
+      f.appendChild(f2);
+      var acts = document.createElement('div');
+      acts.className = 'actions';
+      var sv = document.createElement('button');
+      sv.type = 'button'; sv.className = 'btn sm'; sv.textContent = 'Зберегти дату';
+      sv.addEventListener('click', function () {
+        var msg = $('timerMsg');
+        var nowC = new Date();
+        var t0 = new Date(nowC.getFullYear(), nowC.getMonth(), nowC.getDate());
+        var maxC = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + 300);
+        var chosen = parseIso(inp.value);
+        var row = currentRow(ev.id);
+        var hm = tin.value;
+        if (!chosen) { setMsg(msg, 'Виберіть дату.', 'err'); return; }
+        if (!parseHm(hm)) { setMsg(msg, 'Вкажіть час.', 'err'); return; }
+        if (chosen < t0) { setMsg(msg, 'Ця дата вже минула. Виберіть сьогодні або пізніше.', 'err'); return; }
+        if (chosen > maxC) { setMsg(msg, 'Занадто далеко. Найпізніша дата: ' + fmtShort(maxC) + '.', 'err'); return; }
+        if (sameDay(chosen, row.date) && hm === row.hm) { setMsg(msg, 'Дата й час вже такі.', ''); return; }
+        var k = row.k, iso = isoOf(chosen), usual = ev.start(k);
+        saveTimers(function (tm) {
+          var out = copyTimers(tm);
+          if (sameDay(chosen, usual) && hm === ev.time) delete out[ev.id];
+          else {
+            var rec = { for: k, date: iso };
+            if (hm !== ev.time) rec.time = hm;
+            out[ev.id] = rec;
+          }
+          return out;
+        });
+      });
+      acts.appendChild(sv);
+      if (custom) {
+        var rs = document.createElement('button');
+        rs.type = 'button'; rs.className = 'btn ghost sm'; rs.textContent = 'Скинути до стандартної';
+        rs.addEventListener('click', function () {
+          saveTimers(function (tm) { var out = copyTimers(tm); delete out[ev.id]; return out; });
+        });
+        acts.appendChild(rs);
+      }
+      li.appendChild(t);
+      li.appendChild(d);
+      li.appendChild(f);
+      li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
+  function renderAdmin() {
+    $('loginForm').hidden = unlocked;
+    $('adminBox').hidden = !unlocked;
+    $('ghForm').hidden = MODE !== 'github' || !unlocked;
+    if (MODE === 'github') {
+      var cfg = loadCfg();
+      if (cfg) { $('ghRepo').value = cfg.repo; $('ghToken').placeholder = 'Токен збережено в цьому браузері'; }
+    }
+    if (unlocked) { renderAdminList(); renderAdminTimers(); }
+  }
+
+  $('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var pw = $('pw').value;
+    var msg = $('loginMsg');
+    if (!pw) { setMsg(msg, 'Введіть пароль.', 'err'); return; }
+    $('loginBtn').disabled = true;
+    setMsg(msg, 'Перевіряю…', '');
+    checkPassword(pw).then(function (ok) {
+      $('loginBtn').disabled = false;
+      if (ok) {
+        unlocked = true;
+        sset('barb-adm', '1');
+        $('pw').value = '';
+        setMsg(msg, '', '');
+        renderAdmin();
+      } else {
+        setMsg(msg, 'Пароль не підійшов.', 'err');
+      }
+    }, function () {
+      $('loginBtn').disabled = false;
+      setMsg(msg, 'Цей браузер не може перевірити пароль.', 'err');
+    });
+  });
+  $('logout').addEventListener('click', function () {
+    if (editingId) endEdit(false);
+    unlocked = false;
+    pendingDelete = null;
+    sset('barb-adm', null);
+    setMsg($('postMsg'), '', '');
+    renderAdmin();
+  });
+  /* ---------- Photos for a post ---------- */
+  var MAX_PHOTOS = 4;
+  var pending = [];   // { blob, url } chosen but not yet posted
+
+  function processImage(file, maxDim, quality) {
+    return new Promise(function (resolve, reject) {
+      function draw(src, w, h) {
+        var scale = Math.min(1, maxDim / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(src, 0, 0, cw, ch);
+        c.toBlob(function (blob) { if (blob) resolve({ blob: blob, w: cw, h: ch }); else reject(new Error('encode')); }, 'image/jpeg', quality);
+      }
+      function viaImage() {
+        var u = URL.createObjectURL(file);
+        var im = new Image();
+        im.onload = function () { URL.revokeObjectURL(u); draw(im, im.naturalWidth, im.naturalHeight); };
+        im.onerror = function () { URL.revokeObjectURL(u); reject(new Error('decode')); };
+        im.src = u;
+      }
+      if (window.createImageBitmap) {
+        window.createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bm) { draw(bm, bm.width, bm.height); }, viaImage);
+      } else {
+        viaImage();
+      }
+    });
+  }
+  function readAsDataUri(blob) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result)); };
+      fr.onerror = function () { reject(new Error('read')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  var kept = [];        // photos of the post being edited that stay
+  var removed = [];     // photos of the post being edited that the admin took off
+  var editingId = null;
+  var draft = null;     // an unsent new post, set aside while an old one is edited
+  function photoSrc(ref) { return LOCAL_PHOTOS[ref] || ref; }
+  function renderPending() {
+    var box = $('photoPreview');
+    box.textContent = '';
+    var n = 0;
+    function add(src, onRemove) {
+      n++;
+      var num = n;
+      var w = document.createElement('div');
+      w.className = 'thumb';
+      var im = document.createElement('img');
+      im.src = src;
+      im.alt = 'Фото ' + num;
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'thumb-x';
+      rm.setAttribute('aria-label', 'Прибрати фото ' + num);
+      rm.textContent = '✕';
+      rm.addEventListener('click', function () { if (busy) return; onRemove(); renderPending(); });
+      w.appendChild(im);
+      w.appendChild(rm);
+      box.appendChild(w);
+    }
+    kept.slice().forEach(function (ref) {
+      add(photoSrc(ref), function () { kept.splice(kept.indexOf(ref), 1); removed.push(ref); });
+    });
+    pending.slice().forEach(function (ph) {
+      add(ph.url, function () { URL.revokeObjectURL(ph.url); pending.splice(pending.indexOf(ph), 1); });
+    });
+  }
+  function clearPending() { pending = []; renderPending(); }
+
+  /* ---------- Editing a post ---------- */
+  function setEditorMode() {
+    var on = !!editingId;
+    setText($('formTitle'), on ? 'Редагування новини' : 'Нова новина');
+    setText($('postBtn'), on ? 'Зберегти зміни' : 'Опублікувати');
+    $('cancelEdit').hidden = !on;
+  }
+  function startEdit(item) {
+    if (!editingId) {
+      draft = { title: $('postTitle').value, text: $('postText').value, pending: pending.slice() };
+    } else {
+      pending.forEach(function (ph) { URL.revokeObjectURL(ph.url); });
+    }
+    pending = [];
+    removed = [];
+    editingId = item.id;
+    kept = photosOf(item);
+    $('postTitle').value = item.title || '';
+    $('postText').value = item.text || '';
+    setMsg($('postMsg'), '', '');
+    renderPending();
+    setEditorMode();
+    try { $('postForm').scrollIntoView({ block: 'start' }); } catch (e) { /* older browsers */ }
+    $('postTitle').focus();
+  }
+  function endEdit(posted) {
+    if (!posted) pending.forEach(function (ph) { URL.revokeObjectURL(ph.url); });
+    editingId = null;
+    kept = [];
+    removed = [];
+    if (draft) {
+      $('postTitle').value = draft.title;
+      $('postText').value = draft.text;
+      pending = draft.pending;
+      draft = null;
+    } else {
+      $('postTitle').value = '';
+      $('postText').value = '';
+      pending = [];
+    }
+    renderPending();
+    setEditorMode();
+  }
+  $('cancelEdit').addEventListener('click', function () {
+    if (busy) return;
+    endEdit(false);
+    setMsg($('postMsg'), '', '');
+  });
+
+  $('postPhotos').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files || []);
+    this.value = '';
+    var msg = $('postMsg');
+    if (!files.length) return;
+    var room = Math.max(0, MAX_PHOTOS - kept.length - pending.length);
+    if (files.length > room) setMsg(msg, 'Можна додати до ' + MAX_PHOTOS + ' фото.', 'err');
+    else setMsg(msg, '', '');
+    files.slice(0, room).reduce(function (chain, f) {
+      return chain.then(function () {
+        if (!/^image\//.test(f.type) || f.size > 30 * 1024 * 1024) { setMsg(msg, 'Файл ' + f.name + ' не підходить: потрібне фото до 30 МБ.', 'err'); return null; }
+        return processImage(f, MODE === 'github' ? 1600 : 900, MODE === 'github' ? 0.82 : 0.75).then(function (r) {
+          pending.push({ blob: r.blob, url: URL.createObjectURL(r.blob) });
+          renderPending();
+        }, function () { setMsg(msg, 'Не вдалося прочитати ' + f.name + '. Спробуйте JPG або PNG.', 'err'); });
+      });
+    }, Promise.resolve());
+  });
+
+  function netWrap(err) {
+    if (err && err.code) throw err;
+    var ne = new Error('network'); ne.code = 'network'; throw ne;
+  }
+  // GitHub: each photo becomes its own file news/<id>-<n>.jpg; the post keeps only the paths. Claude build: data URIs.
+  function preparePhotos(item, sent, msg, tag) {
+    if (!sent.length) return Promise.resolve();
+    item.photos = [];
+    var cfg = MODE === 'github' ? loadCfg() : null;
+    if (MODE === 'github' && !cfg) { var ce = new Error('no config'); ce.code = 'no_config'; return Promise.reject(ce); }
+    var chain = Promise.resolve();
+    sent.forEach(function (ph, i) {
+      chain = chain.then(function () {
+        setMsg(msg, 'Завантажую фото ' + (i + 1) + ' з ' + sent.length + '…', '');
+        if (MODE === 'github') {
+          var path = 'news/' + item.id + (tag ? '-' + tag : '') + '-' + i + '.jpg';
+          return readAsDataUri(ph.blob).then(function (uri) {
+            return ghFetch('PUT', 'https://api.github.com/repos/' + cfg.repo + '/contents/' + path, cfg.token,
+              { message: 'Фото до новини', content: uri.split(',')[1] });
+          }).then(function (res) {
+            if (!res.ok) throw ghErr(res.status);
+            LOCAL_PHOTOS[path] = ph.url;   // keep showing the local copy until GitHub Pages has published the file
+            item.photos.push(path);
+          }).catch(netWrap);
+        }
+        return readAsDataUri(ph.blob).then(function (uri) { item.photos.push(uri); });
+      });
+    });
+    return chain;
+  }
+  // Deleting a post also removes its photo files from the repository (best effort, one at a time).
+  function removeRemotePhotos(item) {
+    if (MODE !== 'github') return;
+    var cfg = loadCfg();
+    if (!cfg || !Array.isArray(item.photos)) return;
+    var chain = Promise.resolve();
+    item.photos.forEach(function (pth) {
+      if (!/^news\/[A-Za-z0-9._-]+$/.test(pth)) return;
+      var url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + pth;
+      chain = chain.then(function () {
+        return ghFetch('GET', url, cfg.token).then(function (cur) {
+          if (cur.ok && cur.json && cur.json.sha) return ghFetch('DELETE', url, cfg.token, { message: 'Видалено фото новини', sha: cur.json.sha });
+          return null;
+        });
+      }).catch(function () { /* a leftover file is harmless */ });
+    });
+  }
+
+  $('postForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var t = $('postTitle').value.trim();
+    var x = $('postText').value.trim();
+    var msg = $('postMsg');
+    if (!t || (!x && !(kept.length + pending.length))) { setMsg(msg, 'Додайте заголовок і текст або фото.', 'err'); return; }
+    var sent = pending.slice();
+
+    if (editingId) {
+      var editId = editingId, keptNow = kept.slice(), removedNow = removed.slice();
+      var holder = { id: editId, photos: [] };
+      var tag = 'e' + Date.now().toString(36);
+      save(function (list) {
+        var found = false;
+        var out = list.map(function (old) {
+          if (old.id !== editId) return old;
+          found = true;
+          var y = {};
+          Object.keys(old).forEach(function (k) { y[k] = old[k]; });
+          y.title = t;
+          y.text = x;
+          y.edited = new Date().toISOString();
+          var all = keptNow.concat(holder.photos);
+          if (all.length) y.photos = all; else delete y.photos;
+          return y;
+        });
+        if (!found) { var ge = new Error('gone'); ge.code = 'gone'; throw ge; }
+        return out;
+      }, msg, function () { return preparePhotos(holder, sent, msg, tag); }).then(function (ok) {
+        if (ok) { removeRemotePhotos({ photos: removedNow }); endEdit(true); }
+      });
+      return;
+    }
+
+    var item = { id: 'n' + Date.now().toString(36), title: t, text: x, ts: new Date().toISOString() };
+    save(function (list) { return [item].concat(list); }, msg, function () { return preparePhotos(item, sent, msg); }).then(function (ok) {
+      if (ok) { $('postTitle').value = ''; $('postText').value = ''; clearPending(); }
+    });
+  });
+
+  $('ghForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var repo = $('ghRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/$/, '');
+    var token = $('ghToken').value.trim();
+    var msg = $('ghMsg');
+    var old = loadCfg();
+    if (!/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(repo)) { setMsg(msg, 'Вкажіть репозиторій у вигляді логін/назва.', 'err'); return; }
+    if (!token && old) token = old.token;
+    if (!token) { setMsg(msg, 'Вставте токен доступу.', 'err'); return; }
+    if (!storeCfg({ repo: repo, token: token })) { setMsg(msg, 'Браузер не дозволяє зберегти підключення.', 'err'); return; }
+    $('ghToken').value = '';
+    $('ghRepo').value = repo;
+    $('ghToken').placeholder = 'Токен збережено в цьому браузері';
+    setMsg(msg, 'Підключення збережено. Тепер можна публікувати новини.', 'ok');
+  });
+  $('ghForget').addEventListener('click', function () {
+    storeCfg(null);
+    $('ghToken').value = '';
+    $('ghToken').placeholder = '';
+    setMsg($('ghMsg'), 'Токен видалено з цього браузера.', 'ok');
+  });
+
+  /* ---------- Special day: flying emojis ---------- */
+  var EMOJIS = ['🛁', '🚿', '🧼', '🫧', '🧽', '🦆', '💦', '🧴', '🍒', '🎉', '🎊', '🥳', '✨', '🎆', '🍾', '🎁', '🌟', '😎', '🧖', '🪥'];
+  var wasToday = null;
+  var wasWaiting = null;
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduceMotion = false; }
+
+  function burst(layer, count) {
+    var W = layer.clientWidth || window.innerWidth;
+    var H = layer.clientHeight || window.innerHeight;
+    for (var q = 0; q < count; q++) {
+      var s = document.createElement('span');
+      var size = 26 + Math.random() * 34;
+      s.className = 'fly';
+      s.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      s.style.fontSize = Math.round(size) + 'px';
+      s.style.left = Math.round(Math.random() * Math.max(0, W - size)) + 'px';
+      s.style.top = (H + 10) + 'px';
+      layer.appendChild(s);
+      var dx = (Math.random() - 0.5) * W * 0.5;
+      var peak = H * (0.45 + Math.random() * 0.45);
+      var rot = (Math.random() - 0.5) * 720;
+      var anim = s.animate([
+        { transform: 'translate(0px, 0px) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' },
+        { transform: 'translate(' + Math.round(dx * 0.5) + 'px, ' + Math.round(-peak) + 'px) rotate(' + Math.round(rot * 0.5) + 'deg)', opacity: 1, offset: 0.55, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
+        { transform: 'translate(' + Math.round(dx) + 'px, 30px) rotate(' + Math.round(rot) + 'deg)', opacity: 0 }
+      ], { duration: 2600 + Math.random() * 2200, delay: Math.random() * 700, fill: 'backwards' });
+      anim.onfinish = (function (node) { return function () { node.remove(); }; })(s);
+    }
+  }
+  function fireFx(force) {
+    var layer = $('fx');
+    if (!layer || typeof layer.animate !== 'function') return;
+    if (reduceMotion && !force) return;
+    var n = Math.max(26, Math.min(56, Math.round((layer.clientWidth || window.innerWidth) / 14)));
+    burst(layer, n);
+    setTimeout(function () { burst(layer, Math.round(n * 0.6)); }, 1300);
+  }
+  $('replayFx').addEventListener('click', function () { fireFx(true); });
+  $('previewFx').addEventListener('click', function () { fireFx(true); });
+
+  /* ---------- Start ---------- */
+  loadNewsFile();
+  showTab();
+  renderNews();
+  renderAdmin();
+  renderTimer();
+  setInterval(renderTimer, 1000);
+})();
+</script>
+<script>if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
+</body>
+</html>
